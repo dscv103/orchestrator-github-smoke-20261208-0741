@@ -1,0 +1,27 @@
+name: Sandbox verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    name: sandbox-acceptance
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test "$(cat greeting.txt)" = 'Hello from the sandbox!'
+  post-merge:
+    name: sandbox-post-merge
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test "$(cat greeting.txt)" = 'Hello from the sandbox!'
